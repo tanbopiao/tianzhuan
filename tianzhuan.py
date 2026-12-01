@@ -4,8 +4,30 @@
 生长纪律：本地生长自由，推送远端需治理决议发令。
 """
 import datetime
+import hashlib
+import json
 
 VERBS = {"巡查", "采集", "入库", "上报", "暂停", "恢复", "生长", "体检"}
+
+
+class TamperError(Exception):
+    """指令册封印校验失败：台账遭篡改，现形即抛。"""
+
+
+def seal_edicts(instructions) -> str:
+    """对编译后的指令序列求 sha256 指纹封印，返回封印值。
+
+    指令册是治理决议的载体：封印后任何一处增删改（动词、对象、when、序号）
+    都会改变指纹，篡改现形。
+    """
+    payload = json.dumps(instructions, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def verify_edicts(instructions, seal) -> None:
+    """校验指令序列与封印是否一致；不一致即篡改现形，抛 TamperError。"""
+    if seal_edicts(instructions) != seal:
+        raise TamperError("指令册与封印不符：台账遭篡改，现形")
 
 class Edict:
     """任务指令编译器：多行「动词 对象 [when 时序]」编译为有序指令列表。
