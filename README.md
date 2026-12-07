@@ -48,3 +48,16 @@ verify_edicts(ins, seal)     # 未篡改静默通过；篡改抛 TamperError
 指令册是体系治理决议的载体：使命（目标、任务）只有编译成带序号与时序的指令序列才能被执行器认领，封印验签保证决议在传递途中不被私改——这是天罡守护、太乙万机等算子认领任务时的共同前置。利用方案：①作为体系总控向各执行体下达任务的统一指令格式；②封印值入总控台账，事后审计可回溯每道指令的原文与下发时序；③`when` 时序字段直接对接紫微分册的定时执行。
 
 MIT Licensed
+
+<!-- PORTAL:START (auto portal links, do not remove) -->
+
+---
+
+<p align="center">
+  🌐 <a href="https://www.huodouai.com">火斗云智 AIOS · 官网</a> ｜
+  🧩 <a href="https://www.modelscope.cn/profile/zongyuanroot">魔搭 · ModelScope</a> ｜
+  🧭 <a href="https://github.com/tanbopiao#从这里开始--start-here">更多作品 · 门面导航</a>
+</p>
+
+<p align="center"><sub>Portal links auto-appended · 只增不覆盖 · Powered by YUANSHU</sub></p>
+<!-- PORTAL:END -->
